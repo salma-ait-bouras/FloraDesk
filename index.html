@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FloraDesk — Gestion de pépinière</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script type="module" src="./js/main.js"></script>
 </head>
 
 <body>
@@ -19,9 +20,9 @@
 
     </aside>
 
-      <main id="dashboard" class="lg:ml-64">
+      <main id="dashboard" class=" p-10 lg:ml-64">
     <header class="flex items-center justify-between border-b border-[#E5EAE4] bg-white p-4">
-      <button id="menu-toggle" class="rounded-lg p-2 text-[#123D32] lg:hidden" aria-label="Ouvrir le menu">☰</button>
+      <button id="menu-toggle" class="ml-auto rounded-lg p-2 text-[#123D32] lg:hidden" aria-label="Ouvrir le menu" type="click"><a>☰</a></button>
     </header>
 
     <div class="mx-auto max-w-6xl p-4 sm:p-8">
@@ -29,7 +30,7 @@
         <div>
           <p class="mb-2 text-xs font-bold text-[#5B8C55]">TON ESPACE PÉPINIÈRE</p>
           <h1 class="text-3xl font-bold">Bonjour, <span class="text-[#5B8C55]">et bienvenue.</span></h1>
-          <p class="mt-2 text-sm text-[#78847D]">Voici ce qui se passe dans ta pépinière aujourd’hui.</p>
+          <p class="mt-2 text-sm text-[#78847D]">Voici ce qui se passe dans ta pépinière aujourd 'hui.</p>
         </div>
       </section>
 
@@ -52,4 +53,6 @@
         </article>
       </section>
       </div>
+      </main>
 </body>
+</html>
