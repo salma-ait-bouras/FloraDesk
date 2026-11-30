@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FloraDesk — Gestion de pépinière</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+<aside id="sidebar" class="fixed inset-y-0 left-0 z-10 flex w-64 -translate-x-full flex-col bg-[#123D32] p-5 text-white transition-transform lg:translate-x-0">
+    <a href="index.html" class="mb-10 text-2xl font-bold">✿ Flora<span class="text-[#B9D89F]">Desk</span></a>
+
+    <nav class="flex flex-col gap-2" aria-label="Navigation principale">
+      <a href="index.html" class="rounded-lg bg-[#285443] p-3">Tableau de bord</a>
+      <a href="Inventaire.html" class="rounded-lg p-3 hover:bg-[#285443]">Inventaire (<span id="nav-count">0</span>)</a>
+      <a href="meteo.html" class="rounded-lg p-3 hover:bg-[#285443]">Météo agricole</a>
+    </nav>
+
+    </aside>
+
+      <main id="dashboard" class="lg:ml-64">
+    <header class="flex items-center justify-between border-b border-[#E5EAE4] bg-white p-4">
+      <button id="menu-toggle" class="rounded-lg p-2 text-[#123D32] lg:hidden" aria-label="Ouvrir le menu">☰</button>
+    </header>
+
+    <div class="mx-auto max-w-6xl p-4 sm:p-8">
+      <section class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="mb-2 text-xs font-bold text-[#5B8C55]">TON ESPACE PÉPINIÈRE</p>
+          <h1 class="text-3xl font-bold">Bonjour, <span class="text-[#5B8C55]">et bienvenue.</span></h1>
+          <p class="mt-2 text-sm text-[#78847D]">Voici ce qui se passe dans ta pépinière aujourd’hui.</p>
+        </div>
+      </section>
+
+      <section class="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicateurs de stock">
+        <article class="rounded-xl border border-[#E5EAE4] bg-white p-4">
+          <p class="text-sm text-[#78847D]">Références en stock</p>
+          <strong id="kpi-refs" class="mt-2 block text-3xl">0</strong>
+        </article>
+        <article class="rounded-xl border border-[#E5EAE4] bg-white p-4">
+          <p class="text-sm text-[#78847D]">Unités disponibles</p>
+          <strong id="kpi-units" class="mt-2 block text-3xl">0</strong>
+        </article>
+        <article class="rounded-xl border border-[#E5EAE4] bg-white p-4">
+          <p class="text-sm text-[#78847D]">Valeur du stock</p>
+          <strong id="kpi-value" class="mt-2 block text-3xl">0 <small class="text-sm">DH</small></strong>
+        </article>
+        <article class="rounded-xl border border-[#F1C8C3] bg-white p-4">
+          <p class="text-sm text-[#C65248]">Stock à surveiller (≤ 5)</p>
+          <strong id="kpi-critical" class="mt-2 block text-3xl">0</strong>
+        </article>
+      </section>
+      </div>
+</body>
