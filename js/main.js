@@ -29,7 +29,7 @@ TStock(data)
  import {critique} from "./statistique.js"
  critique(data)
 
- import{openmodal} from "./ui.js"
+import{openmodal} from "./ui.js"
 import{closemodal} from "./ui.js"
 
 const modal = document.getElementById('modal');
@@ -40,3 +40,11 @@ const btnConfirmer = document.getElementById("confirmer");
 
 openmodal(modal , btnAjouter )
 closemodal (modal , btnAnnuler)
+
+import {validation} from "./modifierData.js"
+btnConfirmer.addEventListener('click', (e) => {
+  e.preventDefault()
+  validation()
+
+})
+

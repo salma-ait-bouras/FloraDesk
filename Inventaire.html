@@ -64,52 +64,65 @@
 
         <div id="plant-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite"></div>
 
-        <div id="empty-state" hidden class="py-10 text-center">
+        <!-- <div id="empty-state" hidden class="py-10 text-center">
           <h3 class="font-bold">Aucune plante trouvée</h3>
           <p class="my-2 text-sm text-[#78847D]">Essaie un autre mot ou change tes filtres.</p>
           <button id="clear-filters" class="rounded-lg border border-[#E5EAE4] bg-white px-3 py-2 text-sm">Effacer les filtres</button>
-        </div>
+        </div> -->
       </section>
 
-      <dialog id="modal" class="m-auto w-[90%] max-w-md">
 
+      <dialog id="modal" class="m-auto w-[90%] max-w-md">
         <div class=" rounded-xl bg-white p-6 text-center shadow-md">
           <h2 class="text-xl font-bold mb-5 text-[#285443]">
             Ajouter une plante
           </h2>
-          <form class="space-y-4">
+          
+          <form id="plant-form" class="space-y-4">
             <div>
-              <label class="block text-sm font-medium mb-1">Nom de la plante</label>
-              <input type="text" placeholder="Ex: Cactus" class="w-full border rounded-lg p-2 ">
+              <label for="plant-name" class="block text-sm font-medium mb-1">Nom de la plante *</label>
+              <input id="plant-name" name="name" type="text" placeholder="Ex: Cactus"  aria-describedby="name-error" class="w-full border rounded-lg p-2">
+              <small id="name-error" class="text-red-600"></small>
             </div>
             <div>
-              <label class="block text-sm font-medium mb-1">Catégorie</label>
-              <select class="w-full border rounded-lg p-2">
+              <label for="plant-category" class="block text-sm font-medium mb-1">Catégorie *</label>
+              <select id="plant-category" name="category"  class="w-full border rounded-lg p-2">
                 <option value="">Choisir une catégorie</option>
-                <option>Plante verte</option>
-                <option>Plante fleurie</option>
-                <option>Cactus</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
               </select>
             </div>
             <div>
-              <label class="block text-sm font-medium mb-1">
-                Prix (DH)
-              </label>
-              <input type="number" placeholder="Ex: 50"
-                class="w-full border rounded-lg p-2">
+              <label for="plant-exposition" class="block text-sm font-medium mb-1">Exposition *</label>
+              <select id="plant-exposition" name="exposition"  class="w-full border rounded-lg p-2">
+                <option value="">Choisir une exposition</option>
+                <option value="Soleil">Soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Ombre">Ombre</option>
+              </select>
             </div>
             <div>
-              <label class="block text-sm font-medium mb-1">Quantité</label>
-              <input
-                type="number"
-                placeholder="Ex: 10"
-                class="w-full border rounded-lg p-2">
+              <label for="plant-quantity" class="block text-sm font-medium mb-1">Quantité *</label>
+              <input id="plant-quantity" name="quantity"  placeholder="Ex: 10"  class="w-full border rounded-lg p-2">
+            </div>
+            <div>
+              <label for="plant-price" class="block text-sm font-medium mb-1">Prix unitaire (DH) *</label>
+              <input id="plant-price" name="price"  step="0.01" placeholder="Ex: 50"  class="w-full border rounded-lg p-2">
+            </div>
+            <div>
+              <label for="plant-image" class="block text-sm font-medium mb-1">URL image (optionnelle)</label>
+              <input id="plant-image" name="image" type="url" placeholder="https://example.com/image.jpg" aria-describedby="image-error" class="w-full border rounded-lg p-2">
+              <small id="image-error" class="text-red-600"></small>
             </div>
             <div class="flex justify-end gap-3 pt-4">
               <button id="annuler" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100">Annuler</button>
-              <button id="confirmer" type="submit" class="px-4 py-2 rounded-lg bg-[#123D32] text-white hover:bg-[#B9D89F]">Confirmer</button>
+              <button id="confirmer" type="submit" class="px-4 py-2 rounded-lg bg-[#123D32] text-white hover:bg-[#1F5946]">Confirmer</button>
             </div>
           </form>
+
         </div>
       </dialog>
       </main>

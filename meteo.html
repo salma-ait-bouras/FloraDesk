@@ -26,22 +26,20 @@
 
     <section id="meteo" class=" mx-10 max-w-6xl mt-10 rounded-3xl border border-[#E5EDE1] bg-[#F1F6EC] p-15" aria-label="Météo agricole">
         <div class="flex flex-wrap items-center justify-between gap-5">
-          <span id="meteo-icon" class="text-4xl">☀</span>
           <div> 
             <label for="city-input" class="text-2xl text-[#78847D]">Météo à</label>
             <div class="flex items-center gap-2">
               <input id="city-input" value="Rabat" aria-label="Ville de la pépinière" class="w-28 border-b border-[#C8D6C3] bg-transparent p-1 font-semibold outline-none">
-              <button id="meteo-refresh" aria-label="Actualiser la météo" class="text-[#123D32]">↻</button> 
             </div>
           </div>
           <strong id="temperature" class="text-3xl">—°</strong>
-          <span id="meteo-desc" class="text-xl text-[#78847D]">Chargement…</span>
           <div class="text-xl"><span>Vent : </span><strong id="wind">— km/h</strong></div>
           <div class="text-xl"><span>Pluie : </span><strong id="rain">— mm</strong></div>
-          <button id="meteoo" class="rounded-lg border border-[#DDE7D9] bg-white px-3 py-2" aria-label="Rechercher la météo">Actualiser</button>
+          <button id="meteoo" type="button" class="rounded-lg border border-[#DDE7D9] bg-white px-3 py-2" aria-label="Rechercher la météo">Rechercher</button>
         </div>
         <p class="mt-4 text-xl"><strong>Conseil du jour : </strong><span id="meteo-tip">Récupération des conditions météo…</span></p>
         <p id="meteo-status" class="mt-1 text-xs text-[#C65248]" aria-live="polite"></p>
+      
       </section>
       </main>
 </body>
