@@ -1,11 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FloraDesk — Gestion de pépinière</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js" defer></script>
 
 </head>
 
@@ -15,7 +15,7 @@
 
     <nav class="flex flex-col gap-2" aria-label="Navigation principale">
       <a href="index.html" class="rounded-lg hover:bg-[#285443] p-3">Tableau de bord</a>
-      <a href="Inventaire.html" class="rounded-lg p-3 bg-[#285443]">Inventaire (<span id="nav-count">0</span>)</a>
+      <a href="Inventaire.html" class="rounded-lg p-3 bg-[#285443]">Inventaire (<span class="stockCount"></span>)</a>
       <a href="meteo.html" class="rounded-lg p-3 hover:bg-[#285443]">Météo agricole</a>
     </nav>
 
@@ -28,8 +28,8 @@
 
     <section id="inventaire">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-2xl font-bold">Ton inventaire <span id="inventaire-total" class="text-sm font-normal text-[#78847D]">(0)</span></h2>
-          <button id="add-top" class="rounded-lg bg-[#123D32] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1F5946]">+ Ajouter une plante</button>
+          <h2 class="text-2xl font-bold">Ton inventaire <span class="stockCount" class="text-sm font-normal text-[#78847D]"></span></h2>
+          <button id="ajou-plant" type="button" class="rounded-lg bg-[#123D32] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1F5946]">+ Ajouter une plante</button>
         </div>
 
         <div class="mb-4 flex flex-wrap gap-2">
@@ -50,12 +50,12 @@
           <label>
             <span class="sr-only">Trier l'inventaire</span>
             <select id="sort" class="rounded-lg border border-[#E5EAE4] bg-white px-3 py-2 text-sm">
-              <option value="name-asc">Nom : A à Z</option>
-              <option value="name-desc">Nom : Z à A</option>
-              <option value="price-asc">Prix croissant</option>
-              <option value="price-desc">Prix décroissant</option>
-              <option value="stock-asc">Stock croissant</option>
-              <option value="stock-desc">Stock décroissant</option>
+              <option value="name-croi">Nom : A à Z</option>
+              <option value="name-decroi">Nom : Z à A</option>
+              <option value="price-croi">Prix croissant</option>
+              <option value="price-decroi">Prix décroissant</option>
+              <option value="stock-croi">Stock croissant</option>
+              <option value="stock-decroi">Stock décroissant</option>
             </select>
           </label>
 
@@ -70,6 +70,48 @@
           <button id="clear-filters" class="rounded-lg border border-[#E5EAE4] bg-white px-3 py-2 text-sm">Effacer les filtres</button>
         </div>
       </section>
+
+      <dialog id="modal" class="m-auto w-[90%] max-w-md">
+
+        <div class=" rounded-xl bg-white p-6 text-center shadow-md">
+          <h2 class="text-xl font-bold mb-5 text-[#285443]">
+            Ajouter une plante
+          </h2>
+          <form class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-1">Nom de la plante</label>
+              <input type="text" placeholder="Ex: Cactus" class="w-full border rounded-lg p-2 ">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Catégorie</label>
+              <select class="w-full border rounded-lg p-2">
+                <option value="">Choisir une catégorie</option>
+                <option>Plante verte</option>
+                <option>Plante fleurie</option>
+                <option>Cactus</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">
+                Prix (DH)
+              </label>
+              <input type="number" placeholder="Ex: 50"
+                class="w-full border rounded-lg p-2">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Quantité</label>
+              <input
+                type="number"
+                placeholder="Ex: 10"
+                class="w-full border rounded-lg p-2">
+            </div>
+            <div class="flex justify-end gap-3 pt-4">
+              <button id="annuler" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100">Annuler</button>
+              <button id="confirmer" type="submit" class="px-4 py-2 rounded-lg bg-[#123D32] text-white hover:bg-[#B9D89F]">Confirmer</button>
+            </div>
+          </form>
+        </div>
+      </dialog>
       </main>
 </body>
 </html>

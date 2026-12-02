@@ -1,5 +1,6 @@
 export function afficher(listeP) {
   const liste = document.getElementById("plant-grid");
+  if (!liste) return;
 
   liste.innerHTML = "";
 
@@ -58,4 +59,14 @@ export function afficher(listeP) {
 
     liste.appendChild(card);
   });
+}
+
+export function openmodal(modal , button ) { 
+    if (!modal || !button) return;
+    button.addEventListener('click', (e)=> {modal.showModal()})
+}
+
+export function closemodal (modal , button){
+    if (!modal || !button) return;
+    button.addEventListener('click', (e)=> {modal.close()})
 }

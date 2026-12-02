@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk-météo</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/main.js" defer></script>
 
 </head>
 <body>
@@ -14,7 +14,7 @@
 
     <nav class="flex flex-col gap-2" aria-label="Navigation principale">
       <a href="index.html" class="rounded-lg hover:bg-[#285443] p-3">Tableau de bord</a>
-      <a href="Inventaire.html" class="rounded-lg p-3 hover:bg-[#285443]">Inventaire (<span id="nav-count">0</span>)</a>
+      <a href="Inventaire.html" class="rounded-lg p-3 hover:bg-[#285443]">Inventaire (<span class="stockCount"></span>)</a>
       <a href="meteo.html" class="rounded-lg p-3 bg-[#285443]">Météo agricole</a>
     </nav>
     </aside>
@@ -27,7 +27,7 @@
     <section id="meteo" class=" mx-10 max-w-6xl mt-10 rounded-3xl border border-[#E5EDE1] bg-[#F1F6EC] p-15" aria-label="Météo agricole">
         <div class="flex flex-wrap items-center justify-between gap-5">
           <span id="meteo-icon" class="text-4xl">☀</span>
-          <div>
+          <div> 
             <label for="city-input" class="text-2xl text-[#78847D]">Météo à</label>
             <div class="flex items-center gap-2">
               <input id="city-input" value="Rabat" aria-label="Ville de la pépinière" class="w-28 border-b border-[#C8D6C3] bg-transparent p-1 font-semibold outline-none">
