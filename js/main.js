@@ -29,14 +29,3 @@ TStock(data)
  import {critique} from "./statistique.js"
  critique(data)
 
-import{openmodal} from "./ui.js"
-import{closemodal} from "./ui.js"
-
-const modal = document.getElementById('modal');
-const btnAjouter = document.getElementById("ajou-plant");
-const btnAnnuler = document.getElementById("annuler"); 
-const btnConfirmer = document.getElementById("confirmer");
-
-
-openmodal(modal , btnAjouter )
-closemodal (modal , btnAnnuler)
