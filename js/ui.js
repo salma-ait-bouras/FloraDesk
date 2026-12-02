@@ -55,10 +55,10 @@ export function afficher(listeP) {
     btns.appendChild(boutonmodifier);
 
     if (Number(element.quantity) < 5) {
-        const ticket = document.createElement("p");
-        ticket.textContent = "⚠️ Stock faible";
-        ticket.className = "mb-2 rounded bg-red-100 px-2 py-1 text-sm font-bold text-red-700";
-        btns.appendChild(ticket);
+      const ticket = document.createElement("p");
+      ticket.textContent = "⚠️ Stock faible";
+      ticket.className = "mb-2 rounded bg-red-100 px-2 py-1 text-sm font-bold text-red-700";
+      btns.appendChild(ticket);
     }
 
     card.appendChild(btns);
@@ -68,14 +68,14 @@ export function afficher(listeP) {
   });
 }
 
-export function openmodal(modal , button ) { 
-    if (!modal || !button) return;
-    button.addEventListener('click', (e)=> {modal.showModal()})
+export function openmodal(modal, button) {
+  if (!modal || !button) return;
+  button.addEventListener('click', (e) => {modal.showModal()})
 }
 
-export function closemodal (modal , button){
-    if (!modal || !button) return;
-    button.addEventListener('click', (e)=> {modal.close()})
+export function closemodal(modal, button) {
+  if (!modal || !button) return;
+  button.addEventListener('click', (e) => {modal.close()})
 }
 
 
