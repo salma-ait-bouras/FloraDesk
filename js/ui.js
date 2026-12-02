@@ -68,4 +68,14 @@ export function afficher(listeP) {
   });
 }
 
+export function openmodal(modal , button ) { 
+    if (!modal || !button) return;
+    button.addEventListener('click', (e)=> {modal.showModal()})
+}
+
+export function closemodal (modal , button){
+    if (!modal || !button) return;
+    button.addEventListener('click', (e)=> {modal.close()})
+}
+
 
