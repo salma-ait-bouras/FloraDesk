@@ -1,0 +1,61 @@
+export function afficher(listeP) {
+  const liste = document.getElementById("plant-grid");
+
+  liste.innerHTML = "";
+
+  listeP.forEach(function (element) {
+    const card = document.createElement("div");
+    card.className = "rounded-lg bg-white p-3 shadow";
+
+    const nomScientifique =
+      element.scientificName || "";
+
+    card.innerHTML = `
+      <h3 class="text-sm font-semibold">${element.name}</h3>
+
+      <img
+        src="${element.image || ""}"
+        alt="${element.name}"
+        class="mt-2 h-40 w-full rounded object-cover"
+      >
+
+      <p class="mt-2 text-sm text-gray-400">
+        ${nomScientifique}
+      </p>
+
+      <p class="text-sm">${element.category || ""}</p>
+      <p class="text-sm">Quantité : ${element.quantity}</p>
+      <p class="text-sm">${element.price} DH</p>
+    `;
+
+    const btns = document.createElement("div");
+    btns.className = "flex gap-5";
+
+
+    const boutonSupprimer = document.createElement("button");
+    boutonSupprimer.textContent = "Supprimer";
+    boutonSupprimer.className =
+      "mt-3 rounded bg-red-600 px-3 py-1 text-sm text-white";
+
+    boutonSupprimer.addEventListener("click", function () {
+      supprimer(element.id);
+    });
+    btns.appendChild(boutonSupprimer);
+
+
+    const boutonmodifier = document.createElement("button");
+    boutonmodifier.textContent = "Modifier";
+    boutonmodifier.className =
+      "mt-3 rounded bg-[#8E9694] px-3 py-1 text-sm text-white";
+
+    boutonmodifier.addEventListener("click", function () {
+      modifier(element.id);
+    });
+    btns.appendChild(boutonmodifier);
+
+    card.appendChild(btns);
+
+
+    liste.appendChild(card);
+  });
+}
