@@ -3,10 +3,9 @@ export function afficher(listeP) {
   if (!liste) return;
 
   liste.innerHTML = "";
-
   listeP.forEach(function (element) {
     const card = document.createElement("div");
-    card.className = "rounded-lg bg-white p-3 shadow";
+    card.className = "carte rounded-lg bg-white p-3 shadow";
 
     const nomScientifique =
       element.scientificName || "";
@@ -29,6 +28,8 @@ export function afficher(listeP) {
       <p class="text-sm">${element.price} DH</p>
     `;
 
+
+
     const btns = document.createElement("div");
     btns.className = "flex gap-5";
 
@@ -36,7 +37,7 @@ export function afficher(listeP) {
     const boutonSupprimer = document.createElement("button");
     boutonSupprimer.textContent = "Supprimer";
     boutonSupprimer.className =
-      "mt-3 rounded bg-red-600 px-3 py-1 text-sm text-white";
+      "supp mt-3 rounded bg-red-600 px-3 py-1 text-sm text-white";
 
     boutonSupprimer.addEventListener("click", function () {
       supprimer(element.id);
@@ -56,7 +57,7 @@ export function afficher(listeP) {
 
     if (Number(element.quantity) < 5) {
       const ticket = document.createElement("p");
-      ticket.textContent = "⚠️ Stock faible";
+      ticket.textContent = " Stock faible";
       ticket.className = "mb-2 rounded bg-red-100 px-2 py-1 text-sm font-bold text-red-700";
       btns.appendChild(ticket);
     }
@@ -65,7 +66,11 @@ export function afficher(listeP) {
 
 
     liste.appendChild(card);
-  });
+
+
+
+  })
+
 }
 
 export function openmodal(modal, button) {

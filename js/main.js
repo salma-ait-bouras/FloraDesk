@@ -1,3 +1,14 @@
+import {validation,ajouter} from "./modifierData.js"
+import{closemodal} from "./ui.js"
+import {critique} from "./statistique.js"
+import{TUnite} from"./statistique.js"
+import {statique} from "./statistique.js"
+import{TStock} from "./statistique.js"
+import { fetchdata } from "./stockData.js"
+import { afficher } from "./ui.js"
+import{openmodal} from "./ui.js"
+
+
 const menuButton = document.querySelector('#menu-toggle');
 const sidebar = document.querySelector('#sidebar');
 
@@ -6,31 +17,23 @@ menuButton.addEventListener('click', () => {
 });
 
 
-import { fetchdata } from "./stockData.js";
-const data= await fetchdata("./plants.json")
-import { afficher } from "./ui.js";
-
+const data = await fetchdata("./plants.json")
+console.log(data)
 async function demarrer() {
   const plants = data;
   afficher(plants);
 }
 
-demarrer();
 
-import{TStock} from "./statistique.js"
 TStock(data)
 
- import {statique} from "./statistique.js"
- statique(data)
+statique(data)
 
- import{TUnite} from"./statistique.js"
- TUnite(data)
+TUnite(data)
 
- import {critique} from "./statistique.js"
- critique(data)
+critique(data)
 
-import{openmodal} from "./ui.js"
-import{closemodal} from "./ui.js"
+demarrer();
 
 const modal = document.getElementById('modal');
 const btnAjouter = document.getElementById("ajou-plant");
@@ -41,10 +44,13 @@ const btnConfirmer = document.getElementById("confirmer");
 openmodal(modal , btnAjouter )
 closemodal (modal , btnAnnuler)
 
-import {validation} from "./modifierData.js"
 btnConfirmer.addEventListener('click', (e) => {
   e.preventDefault()
   validation()
-
+  ajouter(data)
+  modal.close()
+  afficher(data)
 })
 
+// import {afficherMeteo} from "./meteoAPI.js"
+// afficherMeteo() 
