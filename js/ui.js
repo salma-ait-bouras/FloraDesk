@@ -70,7 +70,13 @@ export function afficher(listeP) {
 
 
   })
-
+    const supper = document.querySelectorAll(".supp")
+    supper.forEach((elementSupp)=>{
+      elementSupp.addEventListener('click',(e)=>{
+        e.target.closest(".carte").remove()
+      })
+    }
+    )
 }
 
 export function openmodal(modal, button) {
