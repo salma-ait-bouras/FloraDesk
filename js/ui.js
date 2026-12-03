@@ -1,3 +1,19 @@
+function suppression() {
+    document.querySelectorAll(".supp").forEach((elementSupp) => {
+        elementSupp.addEventListener('click', (e) => {
+
+            e.target.closest(".carte").remove();
+
+            const cartesRestantes = document.querySelectorAll(".carte").length;
+
+            document.querySelectorAll(".stockCount").forEach((element) => {
+                element.textContent = cartesRestantes;
+            });
+
+        });
+    });
+}
+
 export function afficher(listeP) {
   const liste = document.getElementById("plant-grid");
   if (!liste) return;
@@ -67,26 +83,21 @@ export function afficher(listeP) {
 
     liste.appendChild(card);
 
+    suppression()
 
 
   })
-    const supper = document.querySelectorAll(".supp")
-    supper.forEach((elementSupp)=>{
-      elementSupp.addEventListener('click',(e)=>{
-        e.target.closest(".carte").remove()
-      })
-    }
-    )
+
 }
 
 export function openmodal(modal, button) {
   if (!modal || !button) return;
-  button.addEventListener('click', (e) => {modal.showModal()})
+  button.addEventListener('click', (e) => { modal.showModal() })
 }
 
 export function closemodal(modal, button) {
   if (!modal || !button) return;
-  button.addEventListener('click', (e) => {modal.close()})
+  button.addEventListener('click', (e) => { modal.close() })
 }
 
 
