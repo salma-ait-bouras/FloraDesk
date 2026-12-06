@@ -80,6 +80,7 @@
           
           <form id="plant-form" class="space-y-4">
             <div>
+              <input type="hidden" id="plant-id">
               <label for="plant-name" class="block text-sm font-medium mb-1">Nom de la plante *</label>
               <input id="plant-name" name="name" type="text" placeholder="Ex: Cactus"  aria-describedby="name-error" class="w-full border rounded-lg p-2">
               <small id="name-error" class="text-red-600"></small>
@@ -119,12 +120,27 @@
             </div>
             <div class="flex justify-end gap-3 pt-4">
               <button id="annuler" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100">Annuler</button>
-              <button id="confirmer" type="submit" class="px-4 py-2 rounded-lg bg-[#123D32] text-white hover:bg-[#1F5946]">Confirmer</button>
+              <button id="confirmer" type="submit" class="px-4 py-2 rounded-lg bg-[#123D32] text-white hover:bg-[#1F5946]">Confirmer 1 </button>
             </div>
           </form>
 
         </div>
       </dialog>
+
+      <dialog
+          id="miniModal" class="m-auto w-[90%] max-w-md rounded-xl p-0 shadow-xl backdrop:bg-black/50">
+          <form id="confirmation" class="space-y-4 rounded-xl bg-white p-6">
+            <h2 class="mb-5 text-xl font-bold text-[#285443]"> est ce que tu veux modifier ?</h2>
+
+            <div class="flex justify-end gap-3 border-t border-[#E5EAE4] pt-4">
+              <button id="btnAnnuler" type="button" class="rounded-lg border border-[#E5EAE4] px-4 py-2 text-sm font-medium text-[#78847D] transition hover:bg-[#F1F6EC]">Annuler</button>
+
+              <button id="btnConfirmer" type="submit" class="rounded-lg bg-[#123D32] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1F5946] focus:outline-none focus:ring-2 focus:ring-[#5B8C55] focus:ring-offset-2">Confirmer</button>
+            </div>
+          </form>
+      </dialog>
+
+
       </main>
 </body>
 </html>

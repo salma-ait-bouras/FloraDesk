@@ -1,24 +1,29 @@
+import { modifier } from "./modifierData.js"
+import {chargerDonnees} from "./stockData.js"
+
 function suppression() {
-    document.querySelectorAll(".supp").forEach((elementSupp) => {
-        elementSupp.addEventListener('click', (e) => {
+  document.querySelectorAll(".supp").forEach((elementSupp) => {
+    elementSupp.addEventListener('click', (e) => {
 
-            e.target.closest(".carte").remove();
+      e.target.closest(".carte").remove();
 
-            const cartesRestantes = document.querySelectorAll(".carte").length;
+      const cartesRestantes = document.querySelectorAll(".carte").length;
 
-            document.querySelectorAll(".stockCount").forEach((element) => {
-                element.textContent = cartesRestantes;
-            });
+      document.querySelectorAll(".stockCount").forEach((element) => {
+        element.textContent = cartesRestantes;
+      });
 
-        });
     });
+  });
 }
 
-export function afficher(listeP) {
+export async function afficher() {
   const liste = document.getElementById("plant-grid");
   if (!liste) return;
 
   liste.innerHTML = "";
+
+  let listeP = await chargerDonnees();
   listeP.forEach(function (element) {
     const card = document.createElement("div");
     card.className = "carte rounded-lg bg-white p-3 shadow";
@@ -55,20 +60,17 @@ export function afficher(listeP) {
     boutonSupprimer.className =
       "supp mt-3 rounded bg-red-600 px-3 py-1 text-sm text-white";
 
-    boutonSupprimer.addEventListener("click", function () {
-      supprimer(element.id);
-    });
+    // boutonSupprimer.addEventListener("click", function () {
+    //   supprimer(element.id);
+    // });
     btns.appendChild(boutonSupprimer);
 
 
     const boutonmodifier = document.createElement("button");
     boutonmodifier.textContent = "Modifier";
     boutonmodifier.className =
-      "mt-3 rounded bg-[#8E9694] px-3 py-1 text-sm text-white";
-
-    boutonmodifier.addEventListener("click", function () {
-      modifier(element.id);
-    });
+      "mdf mt-3 rounded bg-[#8E9694] px-3 py-1 text-sm text-white";
+    boutonmodifier.dataset.id = element.id;
     btns.appendChild(boutonmodifier);
 
     if (Number(element.quantity) < 5) {
