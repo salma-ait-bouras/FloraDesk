@@ -1,13 +1,12 @@
-import {validation,ajouter} from "./modifierData.js"
-import{closemodal} from "./ui.js"
-import {critique} from "./statistique.js"
-import{TUnite} from"./statistique.js"
-import {statique} from "./statistique.js"
-import{TStock} from "./statistique.js"
-import { fetchdata } from "./stockData.js"
+import { validation, ajouter, modifier } from "./modifierData.js"
+import { closemodal } from "./ui.js"
+import { critique } from "./statistique.js"
+import { TUnite } from "./statistique.js"
+import { statique } from "./statistique.js"
+import { TStock } from "./statistique.js"
 import { afficher } from "./ui.js"
-import{openmodal} from "./ui.js"
-
+import { openmodal } from "./ui.js"
+import { chargerDonnees } from "./stockData.js"
 
 const menuButton = document.querySelector('#menu-toggle');
 const sidebar = document.querySelector('#sidebar');
@@ -17,40 +16,58 @@ menuButton.addEventListener('click', () => {
 });
 
 
-const data = await fetchdata("./plants.json")
-console.log(data)
-async function demarrer() {
-  const plants = data;
-  afficher(plants);
-}
 
 
-TStock(data)
 
-statique(data)
+afficher();
 
-TUnite(data)
+TStock();
 
-critique(data)
+statique()
 
-demarrer();
+TUnite()
+
+critique()
+
 
 const modal = document.getElementById('modal');
-const btnAjouter = document.getElementById("ajou-plant");
-const btnAnnuler = document.getElementById("annuler"); 
-const btnConfirmer = document.getElementById("confirmer");
+const formulaire = document.getElementById('plant-form');
+const btnAjouter = document.getElementById('ajou-plant');
+const btnAnnuler = document.getElementById('annuler');
+const liste = document.querySelector("#plant-grid");
+const idm = document.getElementById('plant-id')
 
 
-openmodal(modal , btnAjouter )
-closemodal (modal , btnAnnuler)
 
-btnConfirmer.addEventListener('click', (e) => {
-  e.preventDefault()
-  validation()
-  ajouter(data)
-  modal.close()
-  afficher(data)
-})
+openmodal(modal, btnAjouter)
+closemodal(modal, btnAnnuler)
+
+if (formulaire && modal) {
+  formulaire.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!validation()) return;
+
+     if (formulaire.dataset.idModif) {
+      await modifier();
+    } else {
+      await ajouter();
+    }
+    await afficher();
+    modal.close();
+    formulaire.reset();
+  });
+}
+
+if (liste && modal && formulaire) {
+  liste.addEventListener("click", async (event) => {
+    const bouton = event.target.closest(".mdf");
+    if (!bouton) return;
+
+    await modifier(bouton.dataset.id);
+  });
+}
+
 
 // import {afficherMeteo} from "./meteoAPI.js"
 // afficherMeteo() 
