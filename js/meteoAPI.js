@@ -1,76 +1,68 @@
-async function trouverVille(ville) {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr`;
-    const reponse = await fetch(url);
-
-    if (!reponse.ok) {
-        throw new Error("Ville introuvable");
-    }
-
-    const donnees = await reponse.json();
-
-    if (!donnees.results || donnees.results.length === 0) {
-        throw new Error("Ville introuvable");
-    }
-
-    return donnees.results[0];
+async function fetchGeocoding(ville) {
+    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr`)
+    if (!response.ok) throw new Error(`HTTP ERROR ${response.status}`)
+    const data = await response.json()
+    if (!data.results) throw new Error("Ville introuvable")
+    return [data.results[0].latitude, data.results[0].longitude]
 }
 
-async function chargerMeteo(ville) {
-    const lieu = await trouverVille(ville);
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lieu.latitude}&longitude=${lieu.longitude}&current=temperature_2m,wind_speed_10m,precipitation&daily=precipitation_probability_max&timezone=auto`;
-    const reponse = await fetch(url);
-
-    if (!reponse.ok) {
-        throw new Error("Erreur météo");
+async function meteo(ville) {
+    try {
+        const [latitude, longitude] = await fetchGeocoding(ville)
+        const response = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation&daily=precipitation_probability_max&timezone=auto`
+        )
+        if (!response.ok) throw new Error(`HTTP ERROR ${response.status}`)
+        const data = await response.json()
+        return {
+            temperature: data.current.temperature_2m,
+            wind: data.current.wind_speed_10m,
+            rain: data.current.precipitation,
+            probability: data.daily.precipitation_probability_max[0]
+        }
+    } catch (err) {
+        console.error(err)
     }
-
-    const donnees = await reponse.json();
-
-    return {
-        temperature: donnees.current.temperature_2m,
-        vent: donnees.current.wind_speed_10m,
-        pluie: donnees.current.precipitation,
-        probabilite: donnees.daily.precipitation_probability_max[0]
-    };
 }
 
-function donnerConseil(probabilite) {
-    if (probabilite <= 10) return "Temps sec : vérifiez l'humidité du sol.";
-    if (probabilite <= 50) return "Risque faible : surveillez l'humidité des plantes.";
-    return "Risque de pluie : adaptez l'arrosage des plantes.";
+function conseil(p) {
+    if (p <= 10) return "Temps sec : vérifiez l'humidité du sol et maintenez un arrosage régulier selon les besoins des plantes."
+    if (p <= 30) return "Faible risque de pluie : surveillez les prévisions et vérifiez l'humidité du substrat."
+    if (p <= 60) return "Risque modéré : adaptez l'arrosage aux précipitations attendues et protégez les plantes sensibles."
+    if (p <= 80) return "Risque élevé : réduisez l'arrosage extérieur et vérifiez les systèmes d'évacuation d'eau."
+    return "Forte probabilité de pluie : protégez les plantes sensibles aux excès d'eau et vérifiez le drainage."
 }
 
-export function afficherMeteo() {
-    const ville = document.getElementById("city-input");
-    const bouton = document.getElementById("meteoo");
-    const temperature = document.getElementById("temperature");
-    const vent = document.getElementById("wind");
-    const pluie = document.getElementById("rain");
-    const conseil = document.getElementById("meteo-tip");
-    const statut = document.getElementById("meteo-status");
+export async function afficherMeteo() {
+    const cityInput = document.getElementById("city-input")
+    const advice = document.getElementById("meteo-tip")
+    const temp = document.getElementById("temperature")
+    const wind = document.getElementById("wind")
+    const rain = document.getElementById("rain")
+    const status = document.getElementById("meteo-status")
+    const done = document.getElementById("meteoo")
 
-    if (!ville || !bouton || !temperature || !vent || !pluie) return;
+    if (!done || !cityInput || !temp || !wind || !rain) return
 
-    async function afficher() {
-        statut.textContent = "Chargement...";
+    async function charger() {
+        status.textContent = ""
+        const current = await meteo(cityInput.value.trim())
 
-        try {
-            const meteo = await chargerMeteo(ville.value.trim());
+        if (current) {
 
-            temperature.textContent = `${meteo.temperature} °C`;
-            vent.textContent = `${meteo.vent} km/h`;
-            pluie.textContent = `${meteo.pluie} mm`;
-            conseil.textContent = donnerConseil(meteo.probabilite);
-            statut.textContent = "";
-        } catch (erreur) {
-            temperature.textContent = "— °C";
-            vent.textContent = "— km/h";
-            pluie.textContent = "— mm";
-            conseil.textContent = "Impossible de récupérer la météo.";
-            statut.textContent = erreur.message;
+            temp.textContent = `${current.temperature} °C`
+            wind.textContent = `${current.wind} km/h`
+            rain.textContent = `${current.rain} mm`
+            advice.textContent = conseil(current.probability)
+        } else {
+            temp.textContent = "— °C"
+            wind.textContent = "— km/h"
+            rain.textContent = "— mm"
+            advice.textContent = "Impossible de récupérer les prévisions météorologiques."
+            status.textContent = "Ville introuvable ou erreur réseau."
         }
     }
 
-    bouton.addEventListener("click", afficher);
-    afficher();
+    done.addEventListener("click", charger)
+    charger()
 }
