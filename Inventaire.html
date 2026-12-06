@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FloraDesk — Gestion de pépinière</title>
+  <title>FloraDesk — Gestion d'inventaire</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script type="module" src="./js/main.js" defer></script>
 
@@ -50,6 +50,7 @@
           <label>
             <span class="sr-only">Trier l'inventaire</span>
             <select id="sort" class="rounded-lg border border-[#E5EAE4] bg-white px-3 py-2 text-sm">
+              <option value="">Trier par :</option>
               <option value="name-croi">Nom : A à Z</option>
               <option value="name-decroi">Nom : Z à A</option>
               <option value="price-croi">Prix croissant</option>
@@ -59,16 +60,11 @@
             </select>
           </label>
 
-          <button id="critical-filter" aria-pressed="false" class="rounded-lg border border-[#E5EAE4] bg-white px-3 py-2 text-sm">⚑ Stock critique</button>
+          <button id="critical-filter" aria-pressed="false" class="rounded-lg border border-[#E5EAE4] bg-white px-3 py-2 text-sm">Stock critique</button>
         </div>
 
         <div id="plant-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-live="polite"></div>
 
-        <!-- <div id="empty-state" hidden class="py-10 text-center">
-          <h3 class="font-bold">Aucune plante trouvée</h3>
-          <p class="my-2 text-sm text-[#78847D]">Essaie un autre mot ou change tes filtres.</p>
-          <button id="clear-filters" class="rounded-lg border border-[#E5EAE4] bg-white px-3 py-2 text-sm">Effacer les filtres</button>
-        </div> -->
       </section>
 
 
@@ -120,7 +116,7 @@
             </div>
             <div class="flex justify-end gap-3 pt-4">
               <button id="annuler" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100">Annuler</button>
-              <button id="confirmer" type="submit" class="px-4 py-2 rounded-lg bg-[#123D32] text-white hover:bg-[#1F5946]">Confirmer 1 </button>
+              <button id="confirmer" type="submit" class="px-4 py-2 rounded-lg bg-[#123D32] text-white hover:bg-[#1F5946]">Confirmer </button>
             </div>
           </form>
 
@@ -131,10 +127,8 @@
           id="miniModal" class="m-auto w-[90%] max-w-md rounded-xl p-0 shadow-xl backdrop:bg-black/50">
           <form id="confirmation" class="space-y-4 rounded-xl bg-white p-6">
             <h2 class="mb-5 text-xl font-bold text-[#285443]"> est ce que tu veux modifier ?</h2>
-
             <div class="flex justify-end gap-3 border-t border-[#E5EAE4] pt-4">
               <button id="btnAnnuler" type="button" class="rounded-lg border border-[#E5EAE4] px-4 py-2 text-sm font-medium text-[#78847D] transition hover:bg-[#F1F6EC]">Annuler</button>
-
               <button id="btnConfirmer" type="submit" class="rounded-lg bg-[#123D32] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1F5946] focus:outline-none focus:ring-2 focus:ring-[#5B8C55] focus:ring-offset-2">Confirmer</button>
             </div>
           </form>
