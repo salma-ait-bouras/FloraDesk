@@ -6,7 +6,8 @@ import { statique } from "./statistique.js"
 import { TStock } from "./statistique.js"
 import { afficher, supprimer } from "./ui.js"
 import { openmodal } from "./ui.js"
-import { activerRecherche } from "./filter.js"
+import { activerRecherche, trierPlantes } from "./filter.js"
+import { chargerDonnees } from "./stockData.js"
 
 const menuButton = document.querySelector('#menu-toggle');
 const sidebar = document.querySelector('#sidebar');
@@ -43,6 +44,17 @@ const idm = document.getElementById('plant-id')
 openmodal(modal, btnAjouter)
 closemodal(modal, btnAnnuler)
 activerRecherche()
+
+const sortSelect = document.getElementById("sort");
+
+if (sortSelect) {
+  sortSelect.addEventListener("change", async function () {
+    const plantes = await chargerDonnees();
+    const plantesTriees = trierPlantes(plantes, sortSelect.value);
+
+    await afficher(plantesTriees);
+  });
+}
 
 if (formulaire && modal) {
   formulaire.addEventListener('submit', async (e) => {
