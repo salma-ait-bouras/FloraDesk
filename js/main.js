@@ -6,7 +6,7 @@ import { statique } from "./statistique.js"
 import { TStock } from "./statistique.js"
 import { afficher, supprimer } from "./ui.js"
 import { openmodal } from "./ui.js"
-import { activerRecherche, trierPlantes } from "./filter.js"
+import { activerRecherche, activerFiltreCategorie, trierPlantes } from "./filter.js"
 import { chargerDonnees } from "./stockData.js"
 
 const menuButton = document.querySelector('#menu-toggle');
@@ -44,6 +44,7 @@ const idm = document.getElementById('plant-id')
 openmodal(modal, btnAjouter)
 closemodal(modal, btnAnnuler)
 activerRecherche()
+activerFiltreCategorie()
 
 const sortSelect = document.getElementById("sort");
 

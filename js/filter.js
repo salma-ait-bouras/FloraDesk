@@ -30,6 +30,36 @@ export function activerRecherche() {
     });
 }
 
+export function activerFiltreCategorie() {
+    const selectCategorie = document.getElementById("category-filter");
+
+    if (!selectCategorie) return;
+
+    selectCategorie.addEventListener("change", async function () {
+        const plantes = await chargerDonnees();
+        const valeurChoisie = selectCategorie.value;
+
+        if (valeurChoisie === "") {
+            await afficher(plantes);
+            return;
+        }
+
+        const categories = {
+            aromatique: "Aromatique",
+            "plante-interieur": "Plante d'intérieur",
+            "arbre-fruitier": "Arbre fruitier",
+            succulente: "Succulente",
+            "plante-ornementale": "Plante ornementale"
+        };
+
+        const plantesFiltrees = plantes.filter(function (plante) {
+            return plante.category === categories[valeurChoisie];
+        });
+
+        await afficher(plantesFiltrees);
+    });
+}
+
 export function trierPlantes(plantes, typeDeTri) {
     const plantesTriees = [...plantes];
 
