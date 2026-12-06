@@ -6,7 +6,7 @@ import { statique } from "./statistique.js"
 import { TStock } from "./statistique.js"
 import { afficher, supprimer } from "./ui.js"
 import { openmodal } from "./ui.js"
-import { chargerDonnees } from "./stockData.js"
+import { activerRecherche } from "./filter.js"
 
 const menuButton = document.querySelector('#menu-toggle');
 const sidebar = document.querySelector('#sidebar');
@@ -42,6 +42,7 @@ const idm = document.getElementById('plant-id')
 
 openmodal(modal, btnAjouter)
 closemodal(modal, btnAnnuler)
+activerRecherche()
 
 if (formulaire && modal) {
   formulaire.addEventListener('submit', async (e) => {

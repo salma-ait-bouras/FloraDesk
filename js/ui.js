@@ -10,13 +10,13 @@ export async function supprimer(id) {
   localStorage.setItem("data", JSON.stringify(nouvelleListe));
 } 
 
-export async function afficher() {
+export async function afficher(plantes = null) {
   const liste = document.getElementById("plant-grid");
   if (!liste) return;
 
   liste.innerHTML = "";
 
-  let listeP = await chargerDonnees();
+  const listeP = plantes || await chargerDonnees();
   listeP.forEach(function (element) {
     const card = document.createElement("div");
     card.className = "carte rounded-lg bg-white p-3 shadow";
