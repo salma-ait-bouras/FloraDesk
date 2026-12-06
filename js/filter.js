@@ -60,6 +60,30 @@ export function activerFiltreCategorie() {
     });
 }
 
+export function activerFiltreCritique() {
+    const boutonCritique = document.getElementById("critical-filter");
+
+    if (!boutonCritique) return;
+
+    boutonCritique.addEventListener("click", async function () {
+        const plantes = await chargerDonnees();
+        const filtreActive = boutonCritique.getAttribute("aria-pressed") === "true";
+
+        if (filtreActive) {
+            await afficher(plantes);
+            boutonCritique.setAttribute("aria-pressed", "false");
+            return;
+        }
+
+        const plantesCritiques = plantes.filter(function (plante) {
+            return Number(plante.quantity) <5;
+        });
+
+        await afficher(plantesCritiques);
+        boutonCritique.setAttribute("aria-pressed", "true");
+    });
+}
+
 export function trierPlantes(plantes, typeDeTri) {
     const plantesTriees = [...plantes];
 
