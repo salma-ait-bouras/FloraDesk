@@ -4,7 +4,7 @@ import { critique } from "./statistique.js"
 import { TUnite } from "./statistique.js"
 import { statique } from "./statistique.js"
 import { TStock } from "./statistique.js"
-import { afficher } from "./ui.js"
+import { afficher, supprimer } from "./ui.js"
 import { openmodal } from "./ui.js"
 import { chargerDonnees } from "./stockData.js"
 
@@ -21,13 +21,14 @@ menuButton.addEventListener('click', () => {
 
 afficher();
 
-TStock();
+actualiserStatistiques();
 
-statique()
-
-TUnite()
-
-critique()
+async function actualiserStatistiques() {
+  await TStock();
+  await statique();
+  await TUnite();
+  await critique();
+}
 
 
 const modal = document.getElementById('modal');
@@ -49,6 +50,7 @@ if (formulaire && modal) {
     if (!validation()) return;
 
      if (formulaire.dataset.idModif) {
+      if (!confirm("Confirmer la mise à jour de cette plante ?")) return;
       await modifier();
     } else {
       await ajouter();
@@ -61,6 +63,19 @@ if (formulaire && modal) {
 
 if (liste && modal && formulaire) {
   liste.addEventListener("click", async (event) => {
+    const boutonSuppression = event.target.closest(".supp");
+    if (boutonSuppression) {
+      const carte = boutonSuppression.closest(".carte");
+      const id = carte?.dataset.id;
+
+      if (id && confirm("Voulez-vous supprimer cette plante ?")) {
+        await supprimer(id);
+        await afficher();
+        await actualiserStatistiques();
+      }
+      return;
+    }
+
     const bouton = event.target.closest(".mdf");
     if (!bouton) return;
 

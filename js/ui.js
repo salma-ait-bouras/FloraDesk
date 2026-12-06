@@ -1,21 +1,14 @@
 import { modifier } from "./modifierData.js"
 import {chargerDonnees} from "./stockData.js"
 
-function suppression() {
-  document.querySelectorAll(".supp").forEach((elementSupp) => {
-    elementSupp.addEventListener('click', (e) => {
+export async function supprimer(id) {
+  const data = await chargerDonnees();
+  const nouvelleListe = data.filter((plante) => String(plante.id) !== String(id));
 
-      e.target.closest(".carte").remove();
+  if (nouvelleListe.length === data.length) return;
 
-      const cartesRestantes = document.querySelectorAll(".carte").length;
-
-      document.querySelectorAll(".stockCount").forEach((element) => {
-        element.textContent = cartesRestantes;
-      });
-
-    });
-  });
-}
+  localStorage.setItem("data", JSON.stringify(nouvelleListe));
+} 
 
 export async function afficher() {
   const liste = document.getElementById("plant-grid");
@@ -27,6 +20,7 @@ export async function afficher() {
   listeP.forEach(function (element) {
     const card = document.createElement("div");
     card.className = "carte rounded-lg bg-white p-3 shadow";
+    card.dataset.id = element.id;
 
     const nomScientifique =
       element.scientificName || "";
@@ -84,10 +78,6 @@ export async function afficher() {
 
 
     liste.appendChild(card);
-
-    suppression()
-
-
   })
 
 }

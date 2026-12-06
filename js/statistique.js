@@ -32,7 +32,7 @@ export async function TUnite() {
     const kpiRefs = document.getElementById("kpi-refs");
     if (!kpiRefs) return;
 
-    const plantsInStock = data.filter(function (plant) {
+    const plantsInStock = dataS.filter(function (plant) {
         return plant.quantity > 0;
     });
 
@@ -52,7 +52,7 @@ export async function critique() {
     const kpiCritique = document.getElementById("kpi-critique");
     if (!kpiCritique) return;
 
-    const plantsInStock = data.filter(function (plant) {
+    const plantsInStock = dataS.filter(function (plant) {
         return plant.quantity <= 5;
     });
 
