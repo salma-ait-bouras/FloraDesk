@@ -8,6 +8,7 @@ import { afficher, supprimer } from "./ui.js"
 import { openmodal } from "./ui.js"
 import { activerRecherche, activerFiltreCategorie, activerFiltreCritique, trierPlantes } from "./filter.js"
 import { chargerDonnees } from "./stockData.js"
+import {afficherMeteo} from "./meteoAPI.js"
 
 const menuButton = document.querySelector('#menu-toggle');
 const sidebar = document.querySelector('#sidebar');
@@ -99,5 +100,4 @@ if (liste && modal && formulaire) {
 }
 
 
-// import {afficherMeteo} from "./meteoAPI.js"
-// afficherMeteo() 
+afficherMeteo() 
