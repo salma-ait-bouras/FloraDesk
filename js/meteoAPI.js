@@ -63,6 +63,7 @@ export async function afficherMeteo() {
         }
     }
 
-    done.addEventListener("click", charger)
-    charger()
+    done.addEventListener("click",()=>{
+        charger()
+    })
 }

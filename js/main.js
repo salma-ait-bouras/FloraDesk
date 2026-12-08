@@ -1,12 +1,7 @@
 import { validation, ajouter, modifier } from "./modifierData.js"
-import { closemodal } from "./ui.js"
-import { critique } from "./statistique.js"
-import { TUnite } from "./statistique.js"
-import { statique } from "./statistique.js"
-import { TStock } from "./statistique.js"
-import { afficher, supprimer } from "./ui.js"
-import { openmodal } from "./ui.js"
-import { activerRecherche, activerFiltreCategorie, activerFiltreCritique, trierPlantes } from "./filter.js"
+import { closemodal ,openmodal , afficher, supprimer} from "./ui.js"
+import { critique ,TUnite ,statique,TStock } from "./statistique.js"
+import { activerRecherche, FiltreCategorie, activerFiltreCritique, trierPlantes } from "./filter.js"
 import { chargerDonnees } from "./stockData.js"
 import {afficherMeteo} from "./meteoAPI.js"
 
@@ -16,11 +11,7 @@ const sidebar = document.querySelector('#sidebar');
 menuButton.addEventListener('click', () => {
   sidebar.classList.toggle('-translate-x-full');
 });
-
-
-
-
-
+ 
 afficher();
 
 actualiserStatistiques();
@@ -38,14 +29,13 @@ const formulaire = document.getElementById('plant-form');
 const btnAjouter = document.getElementById('ajou-plant');
 const btnAnnuler = document.getElementById('annuler');
 const liste = document.querySelector("#plant-grid");
-const idm = document.getElementById('plant-id')
 
 
 
 openmodal(modal, btnAjouter)
 closemodal(modal, btnAnnuler)
 activerRecherche()
-activerFiltreCategorie()
+FiltreCategorie()
 activerFiltreCritique()
 
 const sortSelect = document.getElementById("sort");
@@ -64,7 +54,6 @@ if (formulaire && modal) {
     e.preventDefault();
 
     if (!validation()) return;
-
      if (formulaire.dataset.idModif) {
       if (!confirm("Confirmer la mise à jour de cette plante ?")) return;
       await modifier();

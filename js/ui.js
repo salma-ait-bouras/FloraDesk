@@ -1,4 +1,4 @@
-import { modifier } from "./modifierData.js"
+// import { modifier } from "./modifierData.js"
 import {chargerDonnees} from "./stockData.js"
 
 export async function supprimer(id) {

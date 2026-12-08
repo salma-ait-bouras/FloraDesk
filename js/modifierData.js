@@ -1,7 +1,6 @@
 import {chargerDonnees} from "./stockData.js"
 
 
-
 export function validation() {
     const name = document.getElementById('plant-name');
     const category = document.getElementById('plant-category');
@@ -10,15 +9,25 @@ export function validation() {
     const prix = document.getElementById('plant-price');
     const image = document.getElementById('plant-image');
 
+    const messageQiantity = document.getElementById('quantity-error')
+    const messageName = document.getElementById('name-error')
+    const messagePrix = document.getElementById('price-error')
+    const messageImage = document.getElementById('image-error')
+    const messageExposition = document.getElementById('exposition-error')
+    const messageCategory = document.getElementById('category-error')
+
+    const expositions = ["Plein soleil","Mi-ombre","Ombre","Lumière indirecte"]
+    const categorys = ["Plante d'intérieur","Aromatique","Arbre fruitier","Succulente","Plante ornementale"]
+
     if (!name || !category || !exposition || !quantity || !prix) {
-        alert("Veuillez remplir tous les champs obligatoires");
         return false;
     }
-    if (!/^[A-Za-zÀ-ÿ' -]{2,50}$/.test(name.value)) { alert("Nom invalide"); return; }
-    if (!/^(0|[1-9]\d{0,3})$/.test(quantity.value)) { alert("Quantité invalide"); return; }
-    if (!/^\d{1,6}(.\d{1,2})?$/.test(prix.value)) { alert("Prix invalide"); return; }
-    if (!/^$|^https?:\/\/\S+$/i.test(image.value)) { alert("URL image invalide"); return; }
-
+    if (!/^[A-Za-zÀ-ÿ' -]{2,50}$/.test(name.value)) {messageName.textContent = "nom invalide"; return}
+    if (!/^(0|[1-9]\d{0,3})$/.test(quantity.value)) {messageQiantity.textContent = "quantite invalide"; return}
+    if (!/^\d{1,6}(.\d{1,2})?$/.test(prix.value)) {messagePrix.textContent = "prix invalide"; return}
+    if (!/^$|^https?:\/\/\S+$/i.test(image.value)) {messageImage.textContent = "URL image invalide"; return}
+    if (!expositions.includes(exposition.value)) {messageExposition.textContent = "selectioner une option "; return}
+    if (!categorys.includes(category.value)) {messageCategory.textContent = "selectioner une option"; return}
     return true;
 }
 

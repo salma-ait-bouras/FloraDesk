@@ -79,7 +79,7 @@
               <input type="hidden" id="plant-id">
               <label for="plant-name" class="block text-sm font-medium mb-1">Nom de la plante *</label>
               <input id="plant-name" name="name" type="text" placeholder="Ex: Cactus"  aria-describedby="name-error" class="w-full border rounded-lg p-2">
-              <small id="name-error" class="text-red-600"></small>
+              <p id="name-error"aria-live="polite"class="text-xs text-red-600 mt-1"> </p>
             </div>
             <div>
               <label for="plant-category" class="block text-sm font-medium mb-1">Catégorie *</label>
@@ -91,6 +91,8 @@
                 <option value="Succulente">Succulente</option>
                 <option value="Plante ornementale">Plante ornementale</option>
               </select>
+              <p id="category-error"aria-live="polite"class="text-xs text-red-600 mt-1"> </p>
+
             </div>
             <div>
               <label for="plant-exposition" class="block text-sm font-medium mb-1">Exposition *</label>
@@ -100,19 +102,22 @@
                 <option value="Mi-ombre">Mi-ombre</option>
                 <option value="Ombre">Ombre</option>
               </select>
+              <p id="exposition-error"aria-live="polite"class="text-xs text-red-600 mt-1"> </p>
             </div>
             <div>
               <label for="plant-quantity" class="block text-sm font-medium mb-1">Quantité *</label>
               <input id="plant-quantity" name="quantity"  placeholder="Ex: 10"  class="w-full border rounded-lg p-2">
+              <p id="quantity-error"aria-live="polite"class="text-xs text-red-600 mt-1"> </p>
             </div>
             <div>
               <label for="plant-price" class="block text-sm font-medium mb-1">Prix unitaire (DH) *</label>
               <input id="plant-price" name="price"  step="0.01" placeholder="Ex: 50"  class="w-full border rounded-lg p-2">
+              <p id="price-error"aria-live="polite"class="text-xs text-red-600 mt-1"> </p>
             </div>
             <div>
               <label for="plant-image" class="block text-sm font-medium mb-1">URL image (optionnelle)</label>
               <input id="plant-image" name="image" type="url" placeholder="https://example.com/image.jpg" aria-describedby="image-error" class="w-full border rounded-lg p-2">
-              <small id="image-error" class="text-red-600"></small>
+              <p id="image-error"aria-live="polite"class="text-xs text-red-600 mt-1"> </p>
             </div>
             <div class="flex justify-end gap-3 pt-4">
               <button id="annuler" type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100">Annuler</button>
@@ -122,7 +127,7 @@
 
         </div>
       </dialog>
-
+<!-- 
       <dialog
           id="miniModal" class="m-auto w-[90%] max-w-md rounded-xl p-0 shadow-xl backdrop:bg-black/50">
           <form id="confirmation" class="space-y-4 rounded-xl bg-white p-6">
@@ -132,7 +137,7 @@
               <button id="btnConfirmer" type="submit" class="rounded-lg bg-[#123D32] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1F5946] focus:outline-none focus:ring-2 focus:ring-[#5B8C55] focus:ring-offset-2">Confirmer</button>
             </div>
           </form>
-      </dialog>
+      </dialog> -->
 
 
       </main>

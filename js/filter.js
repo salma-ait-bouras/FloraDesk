@@ -30,7 +30,7 @@ export function activerRecherche() {
     });
 }
 
-export function activerFiltreCategorie() {
+export function FiltreCategorie() {
     const selectCategorie = document.getElementById("category-filter");
 
     if (!selectCategorie) return;
